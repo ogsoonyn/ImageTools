@@ -114,6 +114,8 @@ ImageTools/
 │   └── tools/   ツールごとの TypeScript とスタイル(src/tools/<ツール名>/)
 ├── templates/   新規ツール用のテンプレートと共通UIの仕様
 ├── samples/     ツールで試せるサンプル素材
+├── icons/       アプリのアイコン(元絵 app-icon.svg と、そこから書き出した favicon.ico・apple-touch-icon.png)
+├── scripts/     アイコンの書き出しスクリプト(gen_icons.py)
 ├── tests/       Playwright のスモークテスト(PR ごとに GitHub Actions で実行)
 ├── .github/workflows/
 │   ├── smoke.yml   ビルドしてスモークテストを実行
@@ -127,6 +129,11 @@ ImageTools/
 ├── LICENSE
 └── README.md
 ```
+
+## アプリのアイコン
+
+トップと各ツールのページは `icons/` の favicon.ico(16・32・48px)と apple-touch-icon.png(180px、白地)を読み込みます。元絵は `icons/app-icon.svg` です。
+元絵を直したら、`uv run python scripts/gen_icons.py` で書き出し直します(Chromium で描くので、Chromium の指定はスモークテストと同じく `tests/README.md` を参照)。
 
 ## 新しいツールを追加するには
 
