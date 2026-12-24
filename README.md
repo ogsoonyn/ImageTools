@@ -100,7 +100,7 @@ npm run build       # 型チェックのあと dist/ に出力
 npm run preview     # dist/ を配信して確認
 ```
 
-`index.html` と `tools/*.html` はすべてビルドの入口になり、同じパスで `dist/` に出力されます。`samples/` もそのまま `dist/` にコピーされます。
+`index.html` と `tools/*.html` はすべてビルドの入口になり、同じパスで `dist/` に出力されます。`samples/` と `icons/` もそのまま `dist/` にコピーされます(アイコンは外から `icons/apple-touch-icon.png` などの決まった URL で取れるようにするため)。
 `main` に push すると [`deploy.yml`](.github/workflows/deploy.yml) がビルドして GitHub Pages に公開します。
 
 ## ディレクトリ構成
@@ -121,7 +121,7 @@ ImageTools/
 │   ├── smoke.yml   ビルドしてスモークテストを実行
 │   └── deploy.yml  ビルドして GitHub Pages に公開
 ├── package.json     ビルド用の npm 設定(Vite / TypeScript)
-├── vite.config.ts   Vite の設定(入口の列挙、samples/ のコピー)
+├── vite.config.ts   Vite の設定(入口の列挙、samples/・icons/ のコピー)
 ├── tsconfig.json
 ├── docs/
 │   └── images/  README 用のスクリーンショット
